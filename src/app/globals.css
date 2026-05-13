@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --teal: #00b4cc;
+  --teal-dark: #0097ad;
+  --teal-light: #e6f8fb;
+  --teal-ultra-light: #f0fbfd;
+  --bg: #ffffff;
+  --bg-section: #f7f8f9;
+  --bg-dark: #0f172a;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-light: #9ca3af;
+  --white: #ffffff;
+  --border: #e5e7eb;
+  --border-light: #f3f4f6;
+  --shadow: rgba(0, 180, 204, 0.12);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.07);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+
+.font-label {
+  font-family: var(--font-label), serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.text-teal {
+  color: var(--teal);
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-light {
+  color: var(--text-light);
+}
+
+.bg-section {
+  background: var(--bg-section);
+}
+
+.bg-dark {
+  background: var(--bg-dark);
+}
+
+.border-teal {
+  border-color: var(--teal);
+}
+
+.section-divider {
+  height: 3px;
+  width: 40px;
+  background: var(--teal);
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(0, 180, 204, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 204, 0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.ring {
+  border: 1px solid rgba(0, 180, 204, 0.12);
+  box-shadow: 0 0 50px rgba(0, 180, 204, 0.08);
+}
+
+.ticker {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: ticker 18s linear infinite;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  animation: marquee 18s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--teal);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--teal-dark);
+}
